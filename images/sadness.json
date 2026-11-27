@@ -1,0 +1,87 @@
+{
+  "sceneId": "level-2",
+  "intendedFeeling": "sadness",
+  "intendedObjectId": "toyhorse",
+  "objects": [
+    {
+      "id": "toyhorse",
+      "label": "toppled toy horse",
+      "feeling": "sadness",
+      "found": true,
+      "matches": 1,
+      "location": "half-buried in debris under the wheeled wooden cart on the left bank",
+      "box_2d": [
+        472,
+        146,
+        530,
+        191
+      ]
+    },
+    {
+      "id": "bucket",
+      "label": "wooden bucket",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "tucked on the snowy ground among stacked barrels and crates on the top-right near the well",
+      "box_2d": [
+        296,
+        744,
+        330,
+        771
+      ]
+    },
+    {
+      "id": "broom",
+      "label": "straw broom",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "leaning upright in the cluttered corner behind the fence on the left edge",
+      "box_2d": [
+        294,
+        28, 508, 107
+      ]
+    },
+    {
+      "id": "ladder",
+      "label": "wooden ladder",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "leaning against the thatch-roofed shed's outer wall in the upper-left, partially obscured by stacked wood",
+      "box_2d": [
+        188,
+        70, 298, 107
+      ]
+    },
+    {
+      "id": "sack",
+      "label": "grain sack",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "among piled crates and other sacks beside the doorway of the house on the top-right",
+      "box_2d": [
+        202,
+        859,
+        281,
+        933
+      ]
+    },
+    {
+      "id": "jug",
+      "label": "clay jug",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "sitting atop an upright barrel surrounded by jars and pots on the right side",
+      "box_2d": [
+        913,
+        867,
+        965,
+        896
+      ]
+    }
+  ]
+}

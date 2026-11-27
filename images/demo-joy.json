@@ -1,0 +1,87 @@
+{
+  "sceneId": "demo-joy",
+  "intendedFeeling": "joy",
+  "intendedObjectId": "balloon",
+  "objects": [
+    {
+      "id": "balloon",
+      "label": "pale balloon",
+      "feeling": "joy",
+      "found": true,
+      "matches": 1,
+      "location": "barely visible among dark rags in the handcart on the left",
+      "box_2d": [
+        523,
+        196,
+        597,
+        233
+      ]
+    },
+    {
+      "id": "spoon",
+      "label": "snapped spoon",
+      "feeling": "anger",
+      "found": true,
+      "matches": 1,
+      "location": "broken in two pieces on the ground next to a pile of scrap wood and crates near the bottom-left edge",
+      "box_2d": [
+        899,
+        96,
+        994,
+        146
+      ]
+    },
+    {
+      "id": "flower",
+      "label": "wilted flower",
+      "feeling": "sadness",
+      "found": true,
+      "matches": 1,
+      "location": "a single drooped stem on the potted plant on the window ledge on the far left",
+      "box_2d": [
+        210,
+        100,
+        256,
+        132
+      ]
+    },
+    {
+      "id": "lantern",
+      "label": "dim lantern",
+      "feeling": "fear",
+      "found": true,
+      "matches": 1,
+      "location": "hanging faintly inside the dark open shed on the far right",
+      "box_2d": [
+        268,
+        851,
+        330,
+        869
+      ]
+    },
+    {
+      "id": "bucket",
+      "label": "wooden bucket",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "half-hidden among barrels and crates on the ground near the stone well",
+      "box_2d": [
+        566,
+        638, 615, 658
+      ]
+    },
+    {
+      "id": "ladder",
+      "label": "wooden ladder",
+      "feeling": null,
+      "found": true,
+      "matches": 1,
+      "location": "leaning against the back shed wall in the top-left area, partially obscured by stacked firewood",
+      "box_2d": [
+        255,
+        252, 401, 289
+      ]
+    }
+  ]
+}
