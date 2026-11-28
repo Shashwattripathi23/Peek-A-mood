@@ -9,12 +9,12 @@
       "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "on the cart in the lower left foreground",
+      "location": "on the cart in the lower left foreground, with an orange circle",
       "box_2d": [
-        846,
-        160,
-        876,
-        188
+        595,
+        150,
+        642,
+        185
       ]
     },
     {
@@ -23,12 +23,12 @@
       "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "among baskets and reeds by the central-right doorway",
+      "location": "among baskets and reeds by the central-right doorway, with an orange circle",
       "box_2d": [
-        786,
-        484,
-        820,
-        500
+        630,
+        570,
+        680,
+        615
       ]
     },
     {
@@ -37,12 +37,12 @@
       "feeling": "playfulness",
       "found": true,
       "matches": 1,
-      "location": "under the cart in the lower right foreground",
+      "location": "under the cart in the lower right foreground, with an orange circle",
       "box_2d": [
-        802,
-        768,
-        826,
-        791
+        885,
+        875,
+        920,
+        908
       ]
     }
   ]
