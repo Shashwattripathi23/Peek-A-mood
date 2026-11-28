@@ -9,12 +9,12 @@
       "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "half-buried in rags and straw on the wooden cart on the left",
+      "location": "on the cart in the lower left foreground",
       "box_2d": [
-        592,
-        134,
-        634,
-        159
+        746,
+        150,
+        788,
+        178
       ]
     },
     {
@@ -23,12 +23,12 @@
       "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "among the bundle of reeds and wicker baskets beside the central house doorway",
+      "location": "among baskets and reeds by the central-right doorway",
       "box_2d": [
-        637,
-        506,
-        704,
-        533
+        786,
+        484,
+        820,
+        500
       ]
     },
     {
@@ -37,12 +37,12 @@
       "feeling": "playfulness",
       "found": true,
       "matches": 1,
-      "location": "half-buried in the pile of straw and rags behind/under the cart in the bottom right",
+      "location": "under the cart in the lower right foreground",
       "box_2d": [
-        888,
-        868,
-        932,
-        895
+        802,
+        768,
+        826,
+        791
       ]
     }
   ]
