@@ -2,6 +2,8 @@
   "sceneId": "demo-hope",
   "intendedFeeling": "hope",
   "intendedObjectId": "seedling",
+  "tone": "despair",
+  "scene": "A village after a failed harvest: the fields are scorched, farmers stare at ruined crops, fences lie broken and beggars wait at the chapel door.",
   "objects": [
     {
       "id": "seedling",
@@ -10,10 +12,11 @@
       "found": true,
       "matches": 1,
       "location": "among fallen leaves and loose stones at the base of the wall on the lower left",
+      "meaning": "A green shoot pushing through dead leaves: new life starting where everything else has failed.",
       "box_2d": [
-        856,
-        76,
-        896,
+        834,
+        49,
+        910,
         96
       ]
     },
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "among bare twigs and thatch on the ragged eave on the upper right",
+      "meaning": "A bird's nest on a ragged roof means eggs, and a spring still to come.",
       "box_2d": [
-        344,
-        767,
-        444,
-        852
+        342,
+        774,
+        448,
+        847
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "among dry stalks and weeds along the broken fence in the lower center-right",
+      "meaning": "One good ear of wheat among the dry stalks: proof that next year's harvest is possible.",
       "box_2d": [
-        716,
-        551,
-        794,
-        575
+        643,
+        584,
+        968,
+        636
       ]
     }
   ]

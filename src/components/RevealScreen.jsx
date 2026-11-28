@@ -1,11 +1,14 @@
 import { useEffect, useRef } from "react";
-import { intendedObject } from "../lib/scenes.js";
+import { intendedObject, objectById } from "../lib/scenes.js";
 import { fmt } from "../lib/util.js";
+import { FeelingName, TopBar } from "./Ornaments.jsx";
+import SceneSummary from "./SceneSummary.jsx";
 
 /** After the demo: a close-up of the object, then the rules for the blind levels. */
 export default function RevealScreen({ scene, feeling, result, blindCount, onNext, onRestart }) {
   const canvas = useRef(null);
-  const t = intendedObject(scene).box;
+  const obj = objectById(scene, result.objectId) || intendedObject(scene);
+  const t = obj.box;
 
   useEffect(() => {
     const c = canvas.current, g = c.getContext("2d");
@@ -23,29 +26,39 @@ export default function RevealScreen({ scene, feeling, result, blindCount, onNex
   }, [scene, t]);
 
   return (
-    <section>
-      <h1 style={{ fontSize: "clamp(2rem,5vw,3rem)" }}>Demo complete.</h1>
+    <section className="screen">
+      <TopBar right={`Painting 1 of ${blindCount + 1} · Practice`} />
       <div className="reveal">
-        <canvas ref={canvas} width="560" height="330" role="img" aria-label="Close-up of the hidden object" />
-        <div>
-          <p>There it was: the {intendedObject(scene).label}. {feeling.line} Everything around it said the opposite.</p>
-          <p className="stat">
-            Found in {fmt(result.ms)}
-            {result.misses ? `, after ${result.misses} wrong click${result.misses > 1 ? "s" : ""}` : ", first try"}
-            {result.hint ? ", with a hint." : "."}
+        <figure className="detail">
+          <div className="frame">
+            <canvas ref={canvas} width="640" height="400" role="img" aria-label={`Close-up of the ${obj.label}`} />
+          </div>
+          <figcaption>Detail, enlarged</figcaption>
+        </figure>
+        <div className="reveal-text">
+          <p className="eyebrow">Found it</p>
+          <h1 className="page-title">The {obj.label}</h1>
+          <p className="lead">
+            A small sign of <FeelingName feeling={feeling} />. {obj.meaning || feeling.line}
           </p>
+          <h2 className="summary-title">About this painting</h2>
+          <SceneSummary scene={scene} />
+          <dl className="stats">
+            <div><dt>Time</dt><dd>{fmt(result.ms)}</dd></div>
+            <div><dt>Misses</dt><dd>{result.misses}</dd></div>
+            <div><dt>Hint</dt><dd>{result.hint ? "Yes" : "No"}</dd></div>
+          </dl>
           {blindCount > 0 && (
-            <div className="card" style={{ margin: "16px 0" }}>
-              <h2>Now the real levels</h2>
-              <p style={{ margin: 0 }}>
-                In the next {blindCount} paintings you won't be told which feeling is hidden, and you won't be told if
-                you're right. Find the one small thing that feels out of place, click it, and name the feeling it gives
-                you. You'll see how your answers compare at the end.
+            <div className="wall-label">
+              <p className="wl-title">Next: {blindCount === 1 ? "a blind painting" : `${blindCount} blind paintings`}</p>
+              <p className="wl-text">
+                Nobody will tell you which feeling is hidden, or whether you're right. Find a small thing that feels out
+                of place, mark it, and name the feeling it gives you. You'll see how you did at the end.
               </p>
             </div>
           )}
           <div className="row">
-            {blindCount > 0 && <button type="button" onClick={onNext}>Start level 2</button>}
+            {blindCount > 0 && <button type="button" onClick={onNext}>Start <span aria-hidden="true">→</span></button>}
             <button className="ghost" type="button" onClick={onRestart}>Back to start</button>
           </div>
         </div>

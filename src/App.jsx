@@ -1,10 +1,17 @@
 import { useState } from "react";
+// Box editor (disabled). To turn it back on, restore this import and the blocks marked "Box editor" below,
+// in WelcomeScreen.jsx, and in vite.config.js.
+// import { Suspense, lazy } from "react";
 import WelcomeScreen from "./components/WelcomeScreen.jsx";
 import PlayScreen from "./components/PlayScreen.jsx";
 import RevealScreen from "./components/RevealScreen.jsx";
 import BlindScreen from "./components/BlindScreen.jsx";
 import ResultsScreen from "./components/ResultsScreen.jsx";
 import { LEVEL_SCENES, SCENES, demoScene } from "./lib/scenes.js";
+
+// Box editor (disabled): only existed under `npm run dev`, opened with ?edit.
+// const EditorScreen = import.meta.env.DEV ? lazy(() => import("./components/EditorScreen.jsx")) : null;
+// const editing = Boolean(EditorScreen) && new URLSearchParams(location.search).has("edit");
 
 const shuffle = (a) => {
   const b = [...a];
@@ -41,6 +48,15 @@ export default function App() {
 
   const restart = () => go("welcome");
   const step = answers.length; // index of the current blind level
+
+  // Box editor (disabled)
+  // if (editing) {
+  //   return (
+  //     <main className="wide">
+  //       <Suspense fallback={null}><EditorScreen /></Suspense>
+  //     </main>
+  //   );
+  // }
 
   return (
     <main>

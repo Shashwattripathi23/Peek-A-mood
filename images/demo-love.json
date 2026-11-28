@@ -2,6 +2,8 @@
   "sceneId": "demo-love",
   "intendedFeeling": "love",
   "intendedObjectId": "posy",
+  "tone": "indifference",
+  "scene": "A bleak autumn street where people keep to themselves: walkers pass without greeting, a peddler is ignored at a shuttered stall and a lone dog scavenges in the square.",
   "objects": [
     {
       "id": "posy",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "on the firewood pile by the left house doorway",
+      "meaning": "Someone picked these flowers for someone else, a small gift of affection in a street where nobody looks at each other.",
       "box_2d": [
-        589,
-        53,
-        645,
-        101
+        579,
+        45,
+        731,
+        122
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "on the workbench of the right house",
+      "meaning": "A heart carved by hand takes time and care, which is love made visible.",
       "box_2d": [
-        747,
-        856,
-        780,
-        884
+        701,
+        900,
+        821,
+        957
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "on a pile of rags and cloth near the workbench of the right house",
+      "meaning": "A matching pair of mittens, knitted to keep someone warm: a sign of tenderness.",
       "box_2d": [
-        640,
-        770,
-        676,
-        802
+        543,
+        856,
+        617,
+        882
       ]
     }
   ]

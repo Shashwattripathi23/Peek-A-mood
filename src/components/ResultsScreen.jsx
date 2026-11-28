@@ -1,20 +1,27 @@
-import { feelingById } from "../lib/game.js";
-import { SCENES, boxStyle, intendedObject, objectById } from "../lib/scenes.js";
+import { feelingInfo } from "../lib/game.js";
+import { SCENES, answerObjects, boxStyle, demoScene, isAnswer, objectById } from "../lib/scenes.js";
 import { fmt } from "../lib/util.js";
+import { FeelingName, TopBar } from "./Ornaments.jsx";
+import SceneSummary from "./SceneSummary.jsx";
 import { Pin } from "./SceneView.jsx";
 
-const fname = (id) => (id ? feelingById[id].name : "no feeling");
-const Mark = ({ ok }) => <b className={ok ? "ok" : "no"}>{ok ? "✓ Match" : "✗ Different"}</b>;
+const Verdict = ({ ok }) => <span className={ok ? "ok" : "no"}>{ok ? "Match" : "Different"}</span>;
 
 /** Intended (baseline) answer vs the player's answer for every blind level. */
 export default function ResultsScreen({ feeling, demo, answers, onRestart }) {
   const rows = answers.map((a) => {
     const scene = SCENES[a.sceneId];
     const selected = objectById(scene, a.selectedObjectId);
-    return { a, scene, intended: intendedObject(scene), selected, objectOk: a.selectedObjectId === a.intendedObjectId, feelingOk: a.matchedFeeling === a.intendedFeeling };
+    return {
+      a, scene, selected,
+      hidden: answerObjects(scene),
+      objectOk: isAnswer(scene, selected),
+      feelingOk: a.matchedFeeling === a.intendedFeeling,
+    };
   });
   const objects = rows.filter((r) => r.objectOk).length;
   const feelings = rows.filter((r) => r.feelingOk).length;
+  const practice = demoScene(feeling.id);
 
   const download = () => {
     const data = { finishedAt: new Date().toISOString(), demo: { feeling: feeling.id, ...demo }, answers };
@@ -24,55 +31,82 @@ export default function ResultsScreen({ feeling, demo, answers, onRestart }) {
   };
 
   return (
-    <section>
-      <h1 style={{ fontSize: "clamp(2rem,5vw,3rem)" }}>Your results</h1>
-      <p className="lede">
-        Each painting hid one feeling that went against its overall mood. Here is what was hidden, and what you saw.
-      </p>
-      <div className="card summary">
-        <p className="stat">Hidden object found <b>{objects} of {rows.length}</b></p>
-        <p className="stat">Hidden feeling named <b>{feelings} of {rows.length}</b></p>
-        <p className="stat">Demo ({feeling.name.toLowerCase()}) found in <b>{fmt(demo.ms)}</b></p>
+    <section className="screen">
+      <TopBar right="Results" />
+      <div className="screen-head">
+        <p className="eyebrow">Results</p>
+        <h1 className="page-title">What was hidden, and what you saw</h1>
       </div>
 
-      {rows.map(({ a, scene, intended, selected, objectOk, feelingOk }, i) => (
-        <article className="result" key={a.sceneId}>
-          <div className="stage thumb">
-            <img src={scene.src} alt={`Painting for level ${i + 2}`} />
-            <div className="box intended" style={boxStyle(intended.hit, 0.5)} />
-            <Pin {...a.pin} />
-          </div>
+      <dl className="score">
+        <div><dt>Hidden objects found</dt><dd>{objects}<small>/{rows.length}</small></dd></div>
+        <div><dt>Feelings named</dt><dd>{feelings}<small>/{rows.length}</small></dd></div>
+        <div><dt>Practice ({feeling.name.toLowerCase()})</dt><dd>{fmt(demo.ms)}</dd></div>
+      </dl>
+
+      {practice && (
+        <article className="entry">
+          <figure className="painting">
+            <div className="frame">
+              <div className="stage">
+                <img src={practice.src} alt="Painting 1, practice" />
+                {answerObjects(practice).map((o) => <div key={o.id} className="box intended" style={boxStyle(o.hit, 0.5)} />)}
+              </div>
+            </div>
+            <figcaption><span className="key-hidden" /> hidden objects</figcaption>
+          </figure>
           <div>
-            <h2>Level {i + 2}</h2>
-            <table>
-              <thead><tr><th></th><th>Intended</th><th>You</th><th></th></tr></thead>
+            <p className="eyebrow">Painting 1 · Practice</p>
+            <p className="muted small">Found in {fmt(demo.ms)}, {demo.misses} {demo.misses === 1 ? "miss" : "misses"}{demo.hint ? ", with a hint" : ""}</p>
+            <SceneSummary scene={practice} />
+          </div>
+        </article>
+      )}
+
+      {rows.map(({ a, scene, selected, hidden, objectOk, feelingOk }, i) => (
+        <article className="entry" key={a.sceneId}>
+          <figure className="painting">
+            <div className="frame">
+              <div className="stage">
+                <img src={scene.src} alt={`Painting ${i + 2}`} />
+                {hidden.map((o) => <div key={o.id} className="box intended" style={boxStyle(o.hit, 0.5)} />)}
+                <Pin {...a.pin} />
+              </div>
+            </div>
+            <figcaption><span className="key-hidden" /> hidden objects <span className="key-pin" /> your mark</figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">Painting {i + 2}</p>
+            <table className="ledger">
+              <thead><tr><th scope="col"></th><th scope="col">Hidden</th><th scope="col">You</th><th scope="col"></th></tr></thead>
               <tbody>
                 <tr>
                   <th scope="row">Object</th>
-                  <td>{intended.label}</td>
-                  <td>{selected ? selected.label : "a spot with no hidden object"}</td>
-                  <td><Mark ok={objectOk} /></td>
+                  <td>{hidden.map((o) => o.label).join(", ")}</td>
+                  <td>
+                    {selected ? selected.label : <span className="muted">a spot with nothing hidden</span>}
+                    {selected?.tag && !objectOk && <span className="muted"> ({selected.tag})</span>}
+                  </td>
+                  <td><Verdict ok={objectOk} /></td>
                 </tr>
                 <tr>
                   <th scope="row">Feeling</th>
-                  <td>{fname(a.intendedFeeling)}</td>
+                  <td><FeelingName feeling={feelingInfo(a.intendedFeeling)} /></td>
                   <td>
                     “{a.typedFeeling}”
-                    <span className="note"> {a.matchedFeeling ? `read as ${fname(a.matchedFeeling).toLowerCase()}` : "unmatched"}</span>
+                    <span className="muted"> {a.matchedFeeling ? `read as ${feelingInfo(a.matchedFeeling).name.toLowerCase()}` : "not recognised"}</span>
                   </td>
-                  <td>{a.matchedFeeling ? <Mark ok={feelingOk} /> : <span className="note">Not recognised</span>}</td>
+                  <td>{a.matchedFeeling ? <Verdict ok={feelingOk} /> : <span className="muted">–</span>}</td>
                 </tr>
               </tbody>
             </table>
-            <p className="note">
-              Time {fmt(a.ms)}.{" "}
-              {selected && !objectOk && selected.feeling && `The object you picked was tagged ${fname(selected.feeling).toLowerCase()}.`}
-            </p>
+            <p className="muted small">Time: {fmt(a.ms)}</p>
+            <SceneSummary scene={scene} />
           </div>
         </article>
       ))}
-      <p className="note"><span className="legend gold" /> intended object <span className="legend pin-key" /> your marker</p>
-      <div className="row" style={{ marginTop: 14 }}>
+
+      <div className="row end">
         <button type="button" onClick={onRestart}>Play again</button>
         <button className="ghost" type="button" onClick={download}>Download results (JSON)</button>
       </div>

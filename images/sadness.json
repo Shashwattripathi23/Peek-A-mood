@@ -11,10 +11,10 @@
       "matches": 1,
       "location": "half-buried in debris under the wheeled wooden cart on the left bank",
       "box_2d": [
-        472,
-        146,
-        530,
-        191
+        471,
+        142,
+        542,
+        204
       ]
     },
     {
@@ -40,7 +40,9 @@
       "location": "leaning upright in the cluttered corner behind the fence on the left edge",
       "box_2d": [
         294,
-        28, 508, 107
+        28,
+        508,
+        107
       ]
     },
     {
@@ -52,7 +54,9 @@
       "location": "leaning against the thatch-roofed shed's outer wall in the upper-left, partially obscured by stacked wood",
       "box_2d": [
         188,
-        70, 298, 107
+        70,
+        298,
+        107
       ]
     },
     {

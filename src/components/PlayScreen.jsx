@@ -1,20 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { feelingById } from "../lib/game.js";
-import { boxStyle, hitTest, intendedObject } from "../lib/scenes.js";
+import { boxStyle, hitTest, intendedObject, isAnswer } from "../lib/scenes.js";
 import { fmt } from "../lib/util.js";
+import { FeelingName, TopBar } from "./Ornaments.jsx";
 import SceneView, { Pin } from "./SceneView.jsx";
 
 /** Level 1, the demo: the player knows the feeling and gets feedback on every click. */
 export default function PlayScreen({ scene, feeling, total, onFound }) {
   const name = feeling.name.toLowerCase();
-  const target = intendedObject(scene);
-  const [found, setFound] = useState(false);
+  const hintTarget = intendedObject(scene);
+  const [found, setFound] = useState(null); // the object the player found
   const [pin, setPin] = useState(null);
   const [hint, setHint] = useState(false);
-  const [info, setInfo] = useState({
-    title: "Look closely",
-    text: `Somewhere in this scene is one small sign of ${name}. ${feeling.line} Zoom in and click it.`,
-  });
+  const [info, setInfo] = useState({ title: "Look closely", text: `Somewhere in this crowd is one small sign of ${name}. ${feeling.line}` });
   const [elapsed, setElapsed] = useState(0);
   const t0 = useRef(Date.now());
   const misses = useRef(0);
@@ -29,48 +26,52 @@ export default function PlayScreen({ scene, feeling, total, onFound }) {
     if (found) return;
     setPin({ x, y });
     const o = hitTest(scene, x, y);
-    if (o && o.id === target.id) {
+    if (isAnswer(scene, o)) {
       stopped.current = true;
       const ms = Date.now() - t0.current;
       setElapsed(ms);
-      setFound(true);
+      setFound(o);
       setInfo({ title: "Found it", text: `The ${o.label}.` });
-      setTimeout(() => onFound({ ms, misses: misses.current, hint }), 1200);
+      setTimeout(() => onFound({ ms, misses: misses.current, hint, objectId: o.id }), 1400);
       return;
     }
     misses.current += 1;
-    if (!o) setInfo({ title: "Nothing hidden there", text: `Keep looking for ${name}.` });
-    else if (o.feeling) setInfo({
-      title: `That is ${feelingById[o.feeling].name.toLowerCase()}`,
-      text: `The ${o.label} stands for a different feeling. Keep looking for ${name}.`,
-    });
-    else setInfo({ title: "Just an ordinary thing", text: `The ${o.label} doesn't hide a feeling. Keep looking for ${name}.` });
+    if (!o) setInfo({ title: "Nothing there", text: `Keep looking for ${name}.` });
+    else if (o.feeling) setInfo({ title: `That's ${o.tag}`, text: `The ${o.label} is a different feeling. Keep looking for ${name}.` });
+    else setInfo({ title: "Just an ordinary thing", text: `The ${o.label} hides no feeling. Keep looking for ${name}.` });
   };
 
   const showHint = () => {
     setHint(true);
-    setInfo({ title: "A hint", text: `The sign of ${name} is somewhere inside the dotted circle.` });
+    setInfo({ title: "A hint", text: `It's somewhere inside the dashed circle.` });
   };
 
   return (
-    <section>
-      <h2>Level 1 of {total} (demo): find {name}</h2>
-      <p className="lede">The whole scene says one thing. The object you want says the opposite.</p>
-      <div className="info">
-        <div className="card" aria-live="polite">
-          <h2>{info.title}</h2>
-          <p style={{ margin: 0 }}>{info.text}</p>
-        </div>
-        <div className="card">
-          <p className="stat">Time <b>{fmt(elapsed)}</b></p>
-          <p className="stat">Wrong clicks <b>{misses.current}</b></p>
-          <button className="ghost" type="button" disabled={hint || found} onClick={showHint}>Give me a hint</button>
-        </div>
+    <section className="screen">
+      <TopBar right={`Painting 1 of ${total} · Practice`} />
+      <div className="screen-head">
+        <p className="eyebrow">Practice</p>
+        <h1 className="page-title">Find <FeelingName feeling={feeling} /></h1>
+        <p className="muted">The whole scene feels one way. What you're looking for feels the opposite.</p>
       </div>
-      <SceneView scene={scene} onPick={pick}>
-        {hint && !found && <div className="box hint" style={boxStyle(target.hit, 6)} />}
-        {found ? <div className="box found" style={boxStyle(target.hit, 1)} /> : pin && <Pin {...pin} />}
-      </SceneView>
+
+      <div className="layout">
+        <aside className="side">
+          <div className={`wall-label${found ? " good" : ""}`} aria-live="polite">
+            <p className="wl-title">{info.title}</p>
+            <p className="wl-text">{info.text}</p>
+          </div>
+          <dl className="stats">
+            <div><dt>Time</dt><dd>{fmt(elapsed)}</dd></div>
+            <div><dt>Misses</dt><dd>{misses.current}</dd></div>
+          </dl>
+          <button className="ghost" type="button" disabled={hint || Boolean(found)} onClick={showHint}>Show a hint</button>
+        </aside>
+        <SceneView scene={scene} onPick={pick}>
+          {hint && !found && <div className="box hint" style={boxStyle(hintTarget.hit, 6)} />}
+          {found ? <div className="box found" style={boxStyle(found.hit, 1)} /> : pin && <Pin key={`${pin.x},${pin.y}`} {...pin} />}
+        </SceneView>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,8 @@
   "sceneId": "demo-calm",
   "intendedFeeling": "calm",
   "intendedObjectId": "cat",
+  "tone": "panic",
+  "scene": "A market in uproar after a cry of fire: bells clang, smoke rises, people flee with bundles, a cart is overturned and children cry in the crush.",
   "objects": [
     {
       "id": "cat",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "on a stone wall ledge on the right side among baskets and pots",
+      "meaning": "A cat asleep in the middle of the chaos: completely at peace.",
       "box_2d": [
-        546,
-        663,
-        601,
-        724
+        443,
+        657,
+        492,
+        706
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "on the ground on the far right side among baskets and gardening tools",
+      "meaning": "A straw beehive suggests slow, quiet work and the contentment of a settled home.",
       "box_2d": [
-        793,
-        822,
-        887,
-        881
+        736,
+        844,
+        885,
+        921
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "on a small stool in the bottom left corner among baskets and fabric",
+      "meaning": "A ball of yarn left on a stool belongs to a quiet evening, the opposite of the panic around it.",
       "box_2d": [
-        837,
+        814,
         21,
-        888,
-        54
+        887,
+        86
       ]
     }
   ]

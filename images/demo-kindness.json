@@ -2,6 +2,8 @@
   "sceneId": "demo-kindness",
   "intendedFeeling": "kindness",
   "intendedObjectId": "bread",
+  "tone": "greed",
+  "scene": "A village in a hungry winter: a miser counts coins behind a barred door, two women fight over a sack of grain and a shopkeeper turns a beggar away.",
   "objects": [
     {
       "id": "bread",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "on a white cloth behind stacked crates near a stone wall in the foreground left",
+      "meaning": "A loaf already broken in half, ready to be shared, while everyone else hoards.",
       "box_2d": [
-        596,
-        209,
-        647,
-        264
+        582,
+        299,
+        687,
+        379
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "on a pile of firewood and sacks beside the doorway of the rightmost house",
+      "meaning": "A folded cloak left by a door for someone who is cold: a quiet act of giving.",
       "box_2d": [
-        589,
-        743,
-        684,
-        782
+        535,
+        748,
+        705,
+        815
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "on a stone step among pots and a bucket in the foreground right",
+      "meaning": "A bowl of milk set out on a step for a stray animal or a hungry child shows compassion.",
       "box_2d": [
-        734,
-        828,
-        790,
-        863
+        722,
+        825,
+        806,
+        892
       ]
     }
   ]

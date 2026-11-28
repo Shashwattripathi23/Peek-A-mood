@@ -2,6 +2,8 @@
   "sceneId": "demo-friendship",
   "intendedFeeling": "friendship",
   "intendedObjectId": "cups",
+  "tone": "loneliness",
+  "scene": "A riverside wharf at dusk: a single rower crosses alone, an old woman sits apart on the bank, boats lie unused and the inn is shuttered.",
   "objects": [
     {
       "id": "cups",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "on top of the low stone wall among pots and jars on the lower left",
+      "meaning": "Two cups set side by side: someone is expecting company.",
       "box_2d": [
-        744,
-        322,
-        777,
-        358
+        729,
+        320,
+        787,
+        379
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "on top of a wooden crate beside coiled rope and the inn wall on the right",
+      "meaning": "A game board needs two players, so it stands for time spent together.",
       "box_2d": [
-        592,
-        854,
-        625,
-        899
+        585,
+        852,
+        629,
+        910
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "leaning against the upturned boat hull beside oars and nets on the lower right",
+      "meaning": "Two fishing poles leaning together: friends who go out on the water side by side.",
       "box_2d": [
-        716,
-        844,
-        938,
-        966
+        663,
+        817,
+        979,
+        980
       ]
     }
   ]

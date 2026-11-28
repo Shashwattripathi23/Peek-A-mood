@@ -2,6 +2,8 @@
   "sceneId": "level-3",
   "intendedFeeling": "friendship",
   "intendedObjectId": "sticks",
+  "tone": "isolation",
+  "scene": "A harvest field at dusk after most workers have gone home: a few gleaners work alone, an old farmer eats in silence and a dog wanders untended.",
   "objects": [
     {
       "id": "sticks",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "leaning against the wattle fence on the far right side",
+      "meaning": "Two walking sticks leaning together: two old friends who still walk side by side.",
       "box_2d": [
-        681,
-        856,
-        804,
-        930
+        549,
+        866,
+        1000,
+        980
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "at the base of the large haystack in the middle ground",
+      "meaning": "Two bowls by the haystack: a meal that was shared.",
       "box_2d": [
-        563,
-        686,
-        604,
-        750
+        518,
+        668,
+        642,
+        838
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "in the foreground left near the wooden cart",
+      "meaning": "A basket with two handles takes two people to carry, so it stands for togetherness.",
       "box_2d": [
-        899,
-        59,
-        958,
-        122
+        307,
+        30,
+        420,
+        117
       ]
     },
     {
@@ -52,11 +57,12 @@
       "found": true,
       "matches": 1,
       "location": "tied to the far right fence railing",
+      "meaning": "A knotted ribbon is a token of friendship tied where a friend would find it.",
       "box_2d": [
-        691,
-        900,
-        725,
-        928
+        612,
+        901,
+        672,
+        954
       ]
     }
   ]

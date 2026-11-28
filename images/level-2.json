@@ -2,6 +2,8 @@
   "sceneId": "level-2",
   "intendedFeeling": "courage",
   "intendedObjectId": "sword",
+  "tone": "fear",
+  "scene": "A village at dusk on the eve of a feared raid: doors are barred, windows shuttered, a watchman trembles at his post and mothers hush frightened children.",
   "objects": [
     {
       "id": "sword",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "half-buried in straw under the cart on the far left",
+      "meaning": "A child's wooden sword: someone small is ready to stand up and defend their home.",
       "box_2d": [
-        857,
-        152,
-        892,
-        188
+        869,
+        104,
+        968,
+        185
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "leaning against the wattle fence on the right side",
+      "meaning": "A shield is for facing danger instead of hiding from it.",
       "box_2d": [
-        711,
-        764,
-        766,
-        807
+        650,
+        738,
+        804,
+        814
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "on a barrel lid amidst pottery in the mid-left background",
+      "meaning": "The lion has always been a symbol of bravery.",
       "box_2d": [
-        539,
-        313,
-        564,
-        343
+        483,
+        290,
+        595,
+        392
       ]
     },
     {
@@ -52,11 +57,12 @@
       "found": true,
       "matches": 1,
       "location": "tied to a pole near the wall in the central background",
+      "meaning": "A pennant flown in defiance shows pride, which is close to courage but not the same.",
       "box_2d": [
-        386,
-        549,
-        415,
-        578
+        342,
+        582,
+        493,
+        664
       ]
     }
   ]

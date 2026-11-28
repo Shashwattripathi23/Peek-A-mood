@@ -2,6 +2,8 @@
   "sceneId": "demo-gratitude",
   "intendedFeeling": "gratitude",
   "intendedObjectId": "dolly",
+  "tone": "resentment",
+  "scene": "Tax day under a low grey sky: farmers slam sacks onto the steward's scales, he counts coins with a sneer and neighbours mutter behind each other's backs.",
   "objects": [
     {
       "id": "dolly",
@@ -10,11 +12,12 @@
       "found": true,
       "matches": 1,
       "location": "hanging on a post in the open barn on the far left",
+      "meaning": "A straw corn figure was hung up to give thanks for the harvest.",
       "box_2d": [
-        390,
-        229,
-        452,
-        265
+        351,
+        157,
+        461,
+        214
       ]
     },
     {
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "on a doorstep among sacks and crates on the far right",
+      "meaning": "A tied parcel on a doorstep is a thank-you gift left for someone.",
       "box_2d": [
-        529,
-        885,
-        568,
-        916
+        471,
+        794,
+        560,
+        864
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "at the foot of the wayside cross in the middle distance",
+      "meaning": "Apples left at a wayside cross are an offering of thanks.",
       "box_2d": [
-        443,
-        620,
-        471,
-        651
+        381,
+        545,
+        460,
+        612
       ]
     }
   ]

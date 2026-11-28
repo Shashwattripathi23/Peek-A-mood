@@ -2,6 +2,8 @@
   "sceneId": "demo-joy",
   "intendedFeeling": "joy",
   "intendedObjectId": "balloon",
+  "tone": "grief",
+  "scene": "A village the morning after a funeral: mourners in black walk to the chapel under a grey sky, a widow is comforted at a doorway and a cart carries a plain coffin.",
   "objects": [
     {
       "id": "balloon",
@@ -10,6 +12,7 @@
       "found": true,
       "matches": 1,
       "location": "on the cart in the lower left foreground, with an orange circle",
+      "meaning": "A child's balloon, left over from some happier day, among the rags of a mourning cart.",
       "box_2d": [
         595,
         150,
@@ -24,11 +27,12 @@
       "found": true,
       "matches": 1,
       "location": "among baskets and reeds by the central-right doorway, with an orange circle",
+      "meaning": "A flute stands for music and dancing, in a street where nobody is celebrating.",
       "box_2d": [
-        630,
-        570,
-        680,
-        615
+        653,
+        483,
+        727,
+        519
       ]
     },
     {
@@ -38,11 +42,12 @@
       "found": true,
       "matches": 1,
       "location": "under the cart in the lower right foreground, with an orange circle",
+      "meaning": "A spinning top is play and laughter, lying forgotten under the funeral cart.",
       "box_2d": [
-        885,
-        875,
-        920,
-        908
+        856,
+        883,
+        904,
+        909
       ]
     }
   ]
