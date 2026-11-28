@@ -9,12 +9,12 @@
       "feeling": "love",
       "found": true,
       "matches": 1,
-      "location": "among the stacked firewood and sacks beside the doorway on the left",
+      "location": "on the firewood pile by the left house doorway",
       "box_2d": [
-        651,
-        143,
-        698,
-        187
+        589,
+        61,
+        645,
+        93
       ]
     },
     {
@@ -23,12 +23,12 @@
       "feeling": "love",
       "found": true,
       "matches": 1,
-      "location": "on the cluttered workbench among wood shavings and chisels on the lower right",
+      "location": "on the workbench of the right house",
       "box_2d": [
-        743,
-        907,
-        777,
-        932
+        747,
+        856,
+        780,
+        884
       ]
     },
     {
@@ -37,12 +37,12 @@
       "feeling": "tenderness",
       "found": true,
       "matches": 1,
-      "location": "by the shuttered stall among folded cloth and bundled rags on the right",
+      "location": "on a pile of rags and cloth near the workbench of the right house",
       "box_2d": [
-        556,
-        783,
-        603,
-        804
+        640,
+        770,
+        676,
+        802
       ]
     }
   ]
