@@ -1,0 +1,49 @@
+{
+  "sceneId": "demo-love",
+  "intendedFeeling": "love",
+  "intendedObjectId": "posy",
+  "objects": [
+    {
+      "id": "posy",
+      "label": "wildflower posy",
+      "feeling": "love",
+      "found": true,
+      "matches": 1,
+      "location": "among the stacked firewood and sacks beside the doorway on the left",
+      "box_2d": [
+        651,
+        143,
+        698,
+        187
+      ]
+    },
+    {
+      "id": "heart",
+      "label": "carved heart",
+      "feeling": "love",
+      "found": true,
+      "matches": 1,
+      "location": "on the cluttered workbench among wood shavings and chisels on the lower right",
+      "box_2d": [
+        743,
+        907,
+        777,
+        932
+      ]
+    },
+    {
+      "id": "mittens",
+      "label": "paired mittens",
+      "feeling": "tenderness",
+      "found": true,
+      "matches": 1,
+      "location": "by the shuttered stall among folded cloth and bundled rags on the right",
+      "box_2d": [
+        556,
+        783,
+        603,
+        804
+      ]
+    }
+  ]
+}

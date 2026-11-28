@@ -1,0 +1,63 @@
+{
+  "sceneId": "level-3",
+  "intendedFeeling": "friendship",
+  "intendedObjectId": "sticks",
+  "objects": [
+    {
+      "id": "sticks",
+      "label": "two walking sticks",
+      "feeling": "friendship",
+      "found": true,
+      "matches": 1,
+      "location": "leaning against the wattle fence on the far right side",
+      "box_2d": [
+        681,
+        856,
+        804,
+        930
+      ]
+    },
+    {
+      "id": "bowls",
+      "label": "two wooden bowls",
+      "feeling": "sharing",
+      "found": true,
+      "matches": 1,
+      "location": "at the base of the large haystack in the middle ground",
+      "box_2d": [
+        563,
+        686,
+        604,
+        750
+      ]
+    },
+    {
+      "id": "basket2",
+      "label": "two-handled basket",
+      "feeling": "togetherness",
+      "found": true,
+      "matches": 1,
+      "location": "in the foreground left near the wooden cart",
+      "box_2d": [
+        899,
+        59,
+        958,
+        122
+      ]
+    },
+    {
+      "id": "ribbon",
+      "label": "knotted ribbon",
+      "feeling": "friendship",
+      "found": true,
+      "matches": 1,
+      "location": "tied to the far right fence railing",
+      "box_2d": [
+        691,
+        900,
+        725,
+        928
+      ]
+    }
+  ]
+}

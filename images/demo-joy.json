@@ -9,78 +9,40 @@
       "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "barely visible among dark rags in the handcart on the left",
+      "location": "half-buried in rags and straw on the wooden cart on the left",
       "box_2d": [
-        523,
-        196,
-        597,
-        233
+        592,
+        134,
+        634,
+        159
       ]
     },
     {
-      "id": "spoon",
-      "label": "snapped spoon",
-      "feeling": "anger",
+      "id": "flute",
+      "label": "wooden flute",
+      "feeling": "joy",
       "found": true,
       "matches": 1,
-      "location": "broken in two pieces on the ground next to a pile of scrap wood and crates near the bottom-left edge",
+      "location": "among the bundle of reeds and wicker baskets beside the central house doorway",
       "box_2d": [
-        899,
-        96,
-        994,
-        146
+        637,
+        506,
+        704,
+        533
       ]
     },
     {
-      "id": "flower",
-      "label": "wilted flower",
-      "feeling": "sadness",
+      "id": "top",
+      "label": "spinning top",
+      "feeling": "playfulness",
       "found": true,
       "matches": 1,
-      "location": "a single drooped stem on the potted plant on the window ledge on the far left",
+      "location": "half-buried in the pile of straw and rags behind/under the cart in the bottom right",
       "box_2d": [
-        210,
-        100,
-        256,
-        132
-      ]
-    },
-    {
-      "id": "lantern",
-      "label": "dim lantern",
-      "feeling": "fear",
-      "found": true,
-      "matches": 1,
-      "location": "hanging faintly inside the dark open shed on the far right",
-      "box_2d": [
-        268,
-        851,
-        330,
-        869
-      ]
-    },
-    {
-      "id": "bucket",
-      "label": "wooden bucket",
-      "feeling": null,
-      "found": true,
-      "matches": 1,
-      "location": "half-hidden among barrels and crates on the ground near the stone well",
-      "box_2d": [
-        566,
-        638, 615, 658
-      ]
-    },
-    {
-      "id": "ladder",
-      "label": "wooden ladder",
-      "feeling": null,
-      "found": true,
-      "matches": 1,
-      "location": "leaning against the back shed wall in the top-left area, partially obscured by stacked firewood",
-      "box_2d": [
-        255,
-        252, 401, 289
+        888,
+        868,
+        932,
+        895
       ]
     }
   ]

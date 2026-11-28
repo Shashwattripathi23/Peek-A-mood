@@ -1,0 +1,63 @@
+{
+  "sceneId": "level-4",
+  "intendedFeeling": "hope",
+  "intendedObjectId": "blossom",
+  "objects": [
+    {
+      "id": "blossom",
+      "label": "single blossom",
+      "feeling": "hope",
+      "found": true,
+      "matches": 1,
+      "location": "on a log within the central firewood pile",
+      "box_2d": [
+        357,
+        347,
+        385,
+        376
+      ]
+    },
+    {
+      "id": "songbird",
+      "label": "small songbird",
+      "feeling": "hope",
+      "found": true,
+      "matches": 1,
+      "location": "perched on a fence post behind the central firewood pile",
+      "box_2d": [
+        183,
+        551,
+        215,
+        578
+      ]
+    },
+    {
+      "id": "sproutpot",
+      "label": "sprouting pot",
+      "feeling": "renewal",
+      "found": true,
+      "matches": 1,
+      "location": "within the large pile of pots and debris on the right",
+      "box_2d": [
+        189,
+        629,
+        217,
+        662
+      ]
+    },
+    {
+      "id": "lamb",
+      "label": "newborn lamb",
+      "feeling": "renewal",
+      "found": true,
+      "matches": 1,
+      "location": "behind the crates and hurdles on the far left",
+      "box_2d": [
+        237,
+        136,
+        281,
+        178
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "sceneId": "demo-hope",
+  "intendedFeeling": "hope",
+  "intendedObjectId": "seedling",
+  "objects": [
+    {
+      "id": "seedling",
+      "label": "green shoot",
+      "feeling": "hope",
+      "found": true,
+      "matches": 1,
+      "location": "among fallen leaves and loose stones at the base of the wall on the lower left",
+      "box_2d": [
+        856,
+        76,
+        896,
+        96
+      ]
+    },
+    {
+      "id": "nest",
+      "label": "bird's nest",
+      "feeling": "hope",
+      "found": true,
+      "matches": 1,
+      "location": "among bare twigs and thatch on the ragged eave on the upper right",
+      "box_2d": [
+        344,
+        767,
+        444,
+        852
+      ]
+    },
+    {
+      "id": "wheat",
+      "label": "ear of wheat",
+      "feeling": "hope",
+      "found": true,
+      "matches": 1,
+      "location": "among dry stalks and weeds along the broken fence in the lower center-right",
+      "box_2d": [
+        716,
+        551,
+        794,
+        575
+      ]
+    }
+  ]
+}

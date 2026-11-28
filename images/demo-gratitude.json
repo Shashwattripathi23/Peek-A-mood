@@ -1,0 +1,49 @@
+{
+  "sceneId": "demo-gratitude",
+  "intendedFeeling": "gratitude",
+  "intendedObjectId": "dolly",
+  "objects": [
+    {
+      "id": "dolly",
+      "label": "straw figure",
+      "feeling": "gratitude",
+      "found": true,
+      "matches": 1,
+      "location": "hanging on a post in the open barn on the far left",
+      "box_2d": [
+        390,
+        229,
+        452,
+        265
+      ]
+    },
+    {
+      "id": "parcel",
+      "label": "tied parcel",
+      "feeling": "gratitude",
+      "found": true,
+      "matches": 1,
+      "location": "on a doorstep among sacks and crates on the far right",
+      "box_2d": [
+        529,
+        885,
+        568,
+        916
+      ]
+    },
+    {
+      "id": "apples",
+      "label": "bowl of apples",
+      "feeling": "gratitude",
+      "found": true,
+      "matches": 1,
+      "location": "at the foot of the wayside cross in the middle distance",
+      "box_2d": [
+        443,
+        620,
+        471,
+        651
+      ]
+    }
+  ]
+}

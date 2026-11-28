@@ -1,0 +1,63 @@
+{
+  "sceneId": "level-2",
+  "intendedFeeling": "courage",
+  "intendedObjectId": "sword",
+  "objects": [
+    {
+      "id": "sword",
+      "label": "wooden sword",
+      "feeling": "courage",
+      "found": true,
+      "matches": 1,
+      "location": "half-buried in straw under the cart on the far left",
+      "box_2d": [
+        857,
+        152,
+        892,
+        188
+      ]
+    },
+    {
+      "id": "shield",
+      "label": "small shield",
+      "feeling": "courage",
+      "found": true,
+      "matches": 1,
+      "location": "leaning against the wattle fence on the right side",
+      "box_2d": [
+        711,
+        764,
+        766,
+        807
+      ]
+    },
+    {
+      "id": "lion",
+      "label": "carved lion",
+      "feeling": "courage",
+      "found": true,
+      "matches": 1,
+      "location": "on a barrel lid amidst pottery in the mid-left background",
+      "box_2d": [
+        539,
+        313,
+        564,
+        343
+      ]
+    },
+    {
+      "id": "pennant",
+      "label": "cloth pennant",
+      "feeling": "pride",
+      "found": true,
+      "matches": 1,
+      "location": "tied to a pole near the wall in the central background",
+      "box_2d": [
+        386,
+        549,
+        415,
+        578
+      ]
+    }
+  ]
+}

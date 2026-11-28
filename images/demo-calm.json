@@ -1,0 +1,49 @@
+{
+  "sceneId": "demo-calm",
+  "intendedFeeling": "calm",
+  "intendedObjectId": "cat",
+  "objects": [
+    {
+      "id": "cat",
+      "label": "sleeping cat",
+      "feeling": "calm",
+      "found": true,
+      "matches": 1,
+      "location": "on a stone wall ledge on the right side among baskets and pots",
+      "box_2d": [
+        546,
+        663,
+        601,
+        724
+      ]
+    },
+    {
+      "id": "skep",
+      "label": "straw beehive",
+      "feeling": "contentment",
+      "found": true,
+      "matches": 1,
+      "location": "on the ground on the far right side among baskets and gardening tools",
+      "box_2d": [
+        793,
+        822,
+        887,
+        881
+      ]
+    },
+    {
+      "id": "knitting",
+      "label": "ball of yarn",
+      "feeling": "peace",
+      "found": true,
+      "matches": 1,
+      "location": "on a small stool in the bottom left corner among baskets and fabric",
+      "box_2d": [
+        837,
+        21,
+        888,
+        54
+      ]
+    }
+  ]
+}

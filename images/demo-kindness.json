@@ -1,0 +1,49 @@
+{
+  "sceneId": "demo-kindness",
+  "intendedFeeling": "kindness",
+  "intendedObjectId": "bread",
+  "objects": [
+    {
+      "id": "bread",
+      "label": "broken loaf",
+      "feeling": "kindness",
+      "found": true,
+      "matches": 1,
+      "location": "on a white cloth behind stacked crates near a stone wall in the foreground left",
+      "box_2d": [
+        596,
+        209,
+        647,
+        264
+      ]
+    },
+    {
+      "id": "cloak",
+      "label": "folded cloak",
+      "feeling": "kindness",
+      "found": true,
+      "matches": 1,
+      "location": "on a pile of firewood and sacks beside the doorway of the rightmost house",
+      "box_2d": [
+        589,
+        743,
+        684,
+        782
+      ]
+    },
+    {
+      "id": "milk",
+      "label": "bowl of milk",
+      "feeling": "compassion",
+      "found": true,
+      "matches": 1,
+      "location": "on a stone step among pots and a bucket in the foreground right",
+      "box_2d": [
+        734,
+        828,
+        790,
+        863
+      ]
+    }
+  ]
+}
