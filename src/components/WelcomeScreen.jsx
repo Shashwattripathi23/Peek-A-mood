@@ -161,7 +161,10 @@ export default function WelcomeScreen({ onPick }) {
         </ol>
       </section>
 
-      <footer className="footer">Paintings in the manner of Pieter Bruegel the Elder.</footer>
+      <footer className="footer">
+        <p>Paintings in the manner of Pieter Bruegel the Elder.</p>
+        <p>We use Vercel Web Analytics to collect anonymous visit statistics, without cookies.</p>
+      </footer>
     </section>
   );
 }
