@@ -239,6 +239,7 @@ input[type=radio]{width:18px;height:18px;margin:0;padding:0;accent-color:var(--a
 input[type=radio]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border:0;padding:0}
 .text-answer{width:100%;font:inherit;font-family:var(--sans);font-style:normal;font-size:1rem;color:var(--text);background:var(--wall-2);border:1px solid var(--line-2);border-radius:0;padding:10px 12px;resize:vertical}
 .text-answer:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border:1px solid var(--line-2);padding:10px 12px}
+.survey .skip{margin-right:auto}
 .survey select{width:100%;max-width:360px}
 .survey-painting{margin:16px 0 0}
 

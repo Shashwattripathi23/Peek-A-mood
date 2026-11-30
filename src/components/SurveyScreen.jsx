@@ -75,7 +75,7 @@ function Text({ id, value, onChange, long, optional }) {
  * `paintings` are the ones the survey can ask about: { sceneId, name, src, pin, feeling }.
  * `played` is how many paintings the game has, including any the survey leaves out.
  */
-export default function SurveyScreen({ paintings, played, onSubmit }) {
+export default function SurveyScreen({ paintings, played, onSubmit, onSkip }) {
   const sceneCount = Math.min(SCENE_SECTIONS, paintings.length);
   const pages = ["consent", "about", ...Array.from({ length: sceneCount }, (_, i) => `scene${i}`), "final"];
   const [page, setPage] = useState(0);
@@ -214,6 +214,8 @@ export default function SurveyScreen({ paintings, played, onSubmit }) {
         )}
 
         <div className="row end">
+          {/* Skipping records and sends nothing. */}
+          <button type="button" className="ghost skip" onClick={onSkip}>Skip survey and see results</button>
           {page > 0 && <button type="button" className="ghost" onClick={() => turn(page - 1)}>Back</button>}
           <button type="submit">{last ? "Submit" : "Next"} <span aria-hidden="true">→</span></button>
         </div>

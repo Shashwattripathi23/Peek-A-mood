@@ -63,6 +63,12 @@ export default function App() {
     go("thanks");
   }
 
+  // Goes straight to the results. Nothing from this game is saved or sent.
+  function skipSurvey() {
+    setSurvey(null);
+    go("results");
+  }
+
   // Sends the results to the team. If that isn't possible, they are downloaded so nothing is lost.
   async function deliver(data) {
     if (!canSend) {
@@ -126,7 +132,7 @@ export default function App() {
       {screen === "blind" && (
         <BlindScreen key={order[step]} scene={SCENES[order[step]]} level={step + 2} total={total} onSubmit={answer} />
       )}
-      {screen === "survey" && <SurveyScreen paintings={paintings()} played={total} onSubmit={finishSurvey} />}
+      {screen === "survey" && <SurveyScreen paintings={paintings()} played={total} onSubmit={finishSurvey} onSkip={skipSurvey} />}
       {screen === "thanks" && (
         <ThanksScreen
           delivery={delivery}
