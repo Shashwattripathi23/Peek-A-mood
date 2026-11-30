@@ -223,6 +223,25 @@ canvas{display:block;width:100%;height:auto;background:#0B0907}
 .key-hidden{border:2px solid var(--gold);border-radius:2px}
 .key-pin{border:2px solid #fff;border-radius:50%;margin-left:12px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 
+/* ---------- Survey ---------- */
+.survey{max-width:760px;margin:0 auto}
+.survey ul{padding-left:20px;color:var(--muted)}
+.question{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 24px;min-width:0}
+.question legend{float:left;width:100%;padding:0;margin-bottom:14px;font-weight:500}
+.question legend + *{clear:both}
+.q-num{color:var(--accent);margin-right:12px;font-size:.8rem;letter-spacing:.14em}
+.choices,.scale{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.scale{flex-wrap:nowrap;gap:clamp(6px,2vw,18px)}
+.scale > span{color:var(--muted);font-size:.85rem}
+.choice,.scale-point{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0}
+.scale-point{flex-direction:column;gap:4px;min-width:28px}
+input[type=radio]{width:18px;height:18px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+input[type=radio]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border:0;padding:0}
+.text-answer{width:100%;font:inherit;font-family:var(--sans);font-style:normal;font-size:1rem;color:var(--text);background:var(--wall-2);border:1px solid var(--line-2);border-radius:0;padding:10px 12px;resize:vertical}
+.text-answer:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border:1px solid var(--line-2);padding:10px 12px}
+.survey select{width:100%;max-width:360px}
+.survey-painting{margin:16px 0 0}
+
 /* ---------- Box editor (dev only, currently disabled) ---------- */
 main.wide{max-width:none}
 .card{background:var(--wall-2);border:1px solid var(--line);padding:18px}

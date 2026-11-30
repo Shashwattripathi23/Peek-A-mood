@@ -52,7 +52,7 @@ export default function BlindScreen({ scene, level, total, onSubmit }) {
             <input id="feeling-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="a feeling…" autoComplete="off" />
           </div>
           <button type="submit" disabled={!ready}>
-            {level === total ? "See results" : "Next painting"} <span aria-hidden="true">→</span>
+            {level === total ? "Continue to survey" : "Next painting"} <span aria-hidden="true">→</span>
           </button>
         </form>
         <SceneView scene={scene} onPick={pick}>

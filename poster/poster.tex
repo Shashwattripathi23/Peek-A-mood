@@ -1,0 +1,347 @@
+% =====================================================================
+%  Peek-a-mood -- A0 portrait poster (841 x 1189 mm)
+%  Compile on Overleaf with pdfLaTeX. Upload this file and the
+%  figures/ folder (keep the folder name).
+%  Values written as \tbd{...} are placeholders: fill them in from your
+%  viewer tests (the "Download results (JSON)" files from the game).
+% =====================================================================
+\documentclass[20pt, a0paper, portrait, margin=0mm, innermargin=14mm,
+  blockverticalspace=12mm, colspace=14mm, subcolspace=8mm]{tikzposter}
+
+\usepackage[T1]{fontenc}
+\usepackage{ebgaramond}                 % serif: titles
+\usepackage[default]{sourcesanspro}     % sans: body text
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usetikzlibrary{positioning, arrows.meta, shapes.misc, calc}
+
+\graphicspath{{figures/}}
+
+% ---------- palette (taken from the paintings and the game UI) ---------
+\definecolor{umber}{HTML}{2B2118}
+\definecolor{parchment}{HTML}{F4EEE2}
+\definecolor{ochre}{HTML}{E0A526}
+\definecolor{rust}{HTML}{B4532A}
+\definecolor{olive}{HTML}{6B6B3A}
+\definecolor{teal}{HTML}{3E6E73}
+\definecolor{ink}{HTML}{2A2420}
+\definecolor{joy}{HTML}{E0A526}
+\definecolor{calm}{HTML}{6FA3A8}
+\definecolor{love}{HTML}{D9546F}
+\definecolor{hope}{HTML}{8DB255}
+\definecolor{friend}{HTML}{D08A4A}
+\definecolor{grat}{HTML}{E07B3A}
+\definecolor{kind}{HTML}{C98B6B}
+\definecolor{courage}{HTML}{C9573A}
+
+\definecolorstyle{Bruegel}{
+  \colorlet{colorOne}{umber}\colorlet{colorTwo}{parchment}\colorlet{colorThree}{ochre}
+}{
+  \colorlet{backgroundcolor}{parchment!60!white}
+  \colorlet{framecolor}{umber}
+  \colorlet{titlefgcolor}{parchment}
+  \colorlet{titlebgcolor}{umber}
+  \colorlet{blocktitlebgcolor}{umber}
+  \colorlet{blocktitlefgcolor}{ochre}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{parchment}
+  \colorlet{innerblocktitlefgcolor}{umber}
+  \colorlet{innerblockbodybgcolor}{parchment!50!white}
+  \colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}
+  \colorlet{notebgcolor}{ochre!25}
+  \colorlet{noteframecolor}{ochre}
+}
+\usetheme{Default}
+\usecolorstyle{Bruegel}
+\useblockstyle{Default}
+\usetitlestyle{Filled}
+
+\settitle{%
+  \centering
+  \vbox{%
+    {\rmfamily\fontsize{130}{140}\selectfont\color{ochre} Peek-a-mood\par}
+    \vspace{0.4em}
+    {\rmfamily\itshape\fontsize{58}{68}\selectfont\color{parchment}
+      Finding a hidden feeling in an AI-painted Bruegel crowd\par}
+    \vspace{0.9em}
+    {\Large\color{parchment} Anjali Yadav (s4886828) \enspace$\cdot$\enspace
+      Kushal Paliwal (s4971906) \enspace$\cdot$\enspace
+      Shashwat Tripathi (s5026652)\par}
+    \vspace{0.3em}
+    {\large\color{parchment!80} AI \& Art \enspace$\cdot$\enspace Group 23\par}
+  }%
+}
+
+% ---------- helpers -----------------------------------------------------
+\newcommand{\tbd}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\feel}[2]{\textcolor{#1}{\textbf{#2}}}
+\newcommand{\bignum}[1]{{\fontsize{80}{80}\selectfont\rmfamily\color{rust}#1}}
+\newcommand{\thumb}[3]{%
+  \begin{minipage}[t]{0.138\linewidth}\centering
+    \includegraphics[width=\linewidth]{#1}\\[0.1em]
+    {\small\feel{#2}{#3}}
+  \end{minipage}}
+\setlist{leftmargin=1.2em, itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+\tikzposterlatexaffectionproofoff
+\begin{document}
+\maketitle[width=\paperwidth, linewidth=0pt, innersep=40pt, titletotopverticalspace=0mm]
+
+% =====================================================================
+%  ROW 1 -- the idea in one picture
+% =====================================================================
+\begin{columns}
+\column{1}
+\block{Can you find joy at a funeral?}{%
+  \begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+    \includegraphics[width=\linewidth]{demo-joy-annotated.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\vspace{0pt}
+    {\Large\rmfamily Every painting has one overall mood, and a few tiny objects
+    that carry the \emph{opposite} feeling.\par}
+
+    \vspace{0.8em}
+    This village is grieving (\textbf{tone: grief}), yet three things hidden in
+    the clutter stand for \feel{joy}{joy}: a balloon, a flute and a spinning top.
+
+    \vspace{0.8em}
+    \includegraphics[width=0.32\linewidth]{zoom-joy-balloon.jpg}\hfill
+    \includegraphics[width=0.32\linewidth]{zoom-joy-flute.jpg}\hfill
+    \includegraphics[width=0.32\linewidth]{zoom-joy-top.jpg}
+
+    \vspace{0.6em}
+    {\small Each is about 1\% of the canvas, painted in the same palette as the
+    rags and straw around it, and invisible at a glance.\par}
+
+    \vspace{0.8em}
+    \innerblock{Research question}{%
+      Can a viewer find the object that carries a hidden feeling, and
+      \emph{name that feeling}, without being told what to look for?
+    }
+  \end{minipage}
+}
+\end{columns}
+
+% =====================================================================
+%  ROW 2 -- three columns: idea | method | results
+% =====================================================================
+\begin{columns}
+
+% ---------------- column 1: motivation & idea ----------------------
+\column{0.31}
+
+\block{1. Bruegel hid ideas in a crowd}{%
+  {\centering
+  \includegraphics[width=0.8\linewidth]{bruegel-proverbs.jpg}\\[-0.2em]
+  {\small\itshape Pieter Bruegel the Elder, \emph{Netherlandish Proverbs} (1559).}\par}
+
+  \vspace{0.6em}
+  Bruegel's village scenes have three traits we borrow:
+  \begin{enumerate}
+    \item \textbf{No focal point.} The viewer decides where to look.
+    \item \textbf{Tiny vignettes.} Every corner tells a small story.
+    \item \textbf{An idea as an object.} A proverb is painted as a literal thing.
+  \end{enumerate}
+  \textbf{Our twist:} instead of a proverb, we hide a \emph{feeling} as an
+  everyday object, and let a generative image model paint the crowd.
+  \textbf{AI} paints the crowd and locates the objects, \textbf{we} design what
+  is hidden and where, and \textbf{the viewer} names the feeling in their own
+  words (Hertzmann, 2018; Epstein et al., 2023).
+}
+
+\block{2. Why it should be hard}{%
+  \begin{itemize}
+    \item \textbf{Bad is stronger than good.} Negative events capture more
+      attention and weigh more than positive ones (Baumeister et al., 2001).
+    \item \textbf{Emotion drives attention.} Threat-related details are found
+      faster than neutral ones (\"Ohman et al., 2001).
+  \end{itemize}
+  So we paint a scene whose crowd carries a \textbf{negative tone} (grief,
+  panic, greed, loneliness \dots) and hide a \textbf{positive feeling} inside it.
+  The loud negative vignettes act as distractors; the quiet positive objects
+  must be searched for.
+
+}
+
+\block{3. Contributions}{%
+  \begin{itemize}
+    \item A \textbf{mood-inversion} design for hidden-object art: a positive
+      feeling hidden as an object inside a negative crowd.
+    \item A reusable \textbf{two-prompt pipeline}: a Bruegel style template for
+      generation, and a vision prompt that turns the image into playable
+      hotspots.
+    \item A \textbf{web game} with a practice level, blind levels with free-text
+      answers, and a results view that compares intended and perceived feelings.
+  \end{itemize}
+}
+
+\block{References}{%
+  \footnotesize\raggedright
+  Baumeister, Bratslavsky, Finkenauer \& Vohs (2001). Bad is stronger than good.
+  \emph{Review of General Psychology}, 5(4), 323--370.\par
+  \"Ohman, Flykt \& Esteves (2001). Emotion drives attention: detecting the snake
+  in the grass. \emph{J.\ Exp.\ Psychology: General}, 130(3), 466--478.\par
+  Hertzmann (2018). Can computers create art? \emph{Arts}, 7(2), 18.\par
+  Epstein, Hertzmann et al.\ (2023). Art and the science of generative AI.
+  \emph{Science}, 380(6650), 1110--1111.\par
+  \emph{All paintings except Netherlandish Proverbs (public domain) were
+  AI-generated for this project.}
+}
+
+% ---------------- column 2: methodology -----------------------------
+\column{0.38}
+
+\block{4. Method: prompt to playable painting}{%
+  \centering
+  \begin{tikzpicture}[
+      font=\sffamily\Large,
+      stage/.style={rounded rectangle, draw=umber, line width=2pt, fill=parchment,
+                   minimum height=3.2cm, text width=10.5cm, align=center, inner sep=12pt},
+      ai/.style={stage, fill=ochre!30},
+      arr/.style={-{Stealth[length=8mm,width=7mm]}, line width=3pt, color=umber},
+      note/.style={font=\sffamily\small\itshape, text width=6.6cm, align=center, color=ink!80}]
+    \node[stage] (tmpl) {\textbf{1 \; Style template}\\ Bruegel look + scene tone
+          + 3--4 objects to hide};
+    \node[ai, right=1.6cm of tmpl] (gen) {\textbf{2 \; Image model}\\ paints a
+          16:9 crowded village (Prompt A)};
+    \node[ai, below=1.2cm of gen] (vis) {\textbf{3 \; Vision model}\\ finds each object,
+          returns boxes (Prompt B)};
+    \node[stage, left=1.6cm of vis] (json) {\textbf{4 \; Scene file}\\ JSON: tone, intended
+          feeling, objects + \texttt{box\_2d}};
+    \node[stage, below=1.2cm of json] (check) {\textbf{5 \; Human check}\\ box editor to
+          correct or reject boxes};
+    \node[stage, right=1.6cm of check, fill=teal!25] (game) {\textbf{6 \; Web game}\\
+          React + Vite, clickable hotspots};
+    \draw[arr] (tmpl) -- (gen);
+    \draw[arr] (gen) -- (vis);
+    \draw[arr] (vis) -- (json);
+    \draw[arr] (json) -- (check);
+    \draw[arr] (check) -- (game);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \raggedright
+  \textbf{Prompt A} fixes the style (\emph{16th-century Netherlandish oil on oak
+  panel, high horizon, dozens of small figures, ochre--umber palette, craquelure,
+  no text}) and the quality rules: each hidden object is complete, sharp,
+  about 1\% of the image, embedded in clutter, never glowing or outlined,
+  and appears exactly once.
+
+  \textbf{Prompt B} asks a vision model to annotate its own image: for every
+  object it returns \texttt{found}, the number of \texttt{matches}, a
+  location and a tight box \texttt{[ymin, xmin, ymax, xmax]} on a 0--1000 scale,
+  plus a one-line \emph{meaning} shown to the viewer at the reveal.
+}
+
+\block{5. Inverting the mood}{%
+  Each scene pairs a negative tone with the positive feeling it hides.
+
+  \vspace{0.3em}
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Hidden feeling} & \textbf{Scene tone} & \textbf{Hidden objects} \\
+    \midrule
+    \feel{joy}{Joy}            & grief        & balloon, flute, spinning top \\
+    \feel{calm}{Calm}          & panic (fire) & sleeping cat, beehive, ball of yarn \\
+    \feel{love}{Love}          & indifference & wildflower posy, carved heart, mittens \\
+    \feel{hope}{Hope}          & despair      & green shoot, bird's nest, ear of wheat \\
+    \feel{friend}{Friendship}  & loneliness   & two cups, game board, two fishing poles \\
+    \feel{grat}{Gratitude}     & resentment   & straw figure, tied parcel, apples \\
+    \feel{kind}{Kindness}      & greed        & broken loaf, folded cloak, bowl of milk \\
+    \midrule
+    \feel{courage}{Courage}$^\ast$   & fear      & wooden sword, shield, lion, \emph{pennant (pride)} \\
+    \feel{friend}{Friendship}$^\ast$ & isolation & walking sticks, bowls, basket, ribbon \\
+    \feel{hope}{Hope}$^\ast$         & despair   & blossom, songbird, sprouting pot, lamb \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.2em}
+  {\footnotesize $^\ast$ blind levels. The pennant is a near-miss decoy:
+  \emph{pride} is close to courage but not the same.}
+}
+
+\block{6. How a visit plays}{%
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{rust}}l X@{}}
+    Level 1 & \textbf{Practice.} The viewer picks a feeling; we show its demo
+              painting and they search for it, with feedback on every miss
+              and an optional hint. \\
+    Levels 2--4 & \textbf{Blind.} No feeling is given and no feedback. The
+              viewer marks the one thing that ``doesn't belong'' and types
+              what it makes them feel. \\
+    Results & Intended (baseline) object and feeling next to the viewer's
+              choice, for every painting, with time taken. Exported as JSON. \\
+  \end{tabularx}
+
+  \vspace{0.4em}
+  \textbf{Matching.} Free text is mapped to one of 11 feelings by whole-word
+  synonym lists (``\emph{peaceful}'' $\rightarrow$ calm, ``\emph{together}''
+  $\rightarrow$ friendship). Any object tagged with the intended feeling is a
+  correct find, and tiny boxes are padded to a minimum click area
+  (3\% $\times$ 5\% of the image).
+}
+
+% ---------------- column 3: results & reflection --------------------
+\column{0.31}
+
+\block{7. Results}{%
+  \innerblock{What we built}{%
+    \centering
+    \begin{tabular}{ccc}
+      \bignum{10} & \bignum{33} & \bignum{11} \\
+      paintings & hidden objects & feelings \\[-0.2em]
+      {\small 7 demo + 3 blind} & {\small all located and boxed} & {\small with synonym lists}
+    \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \textbf{Generation.} With the quality rules in Prompt A, all 33 requested
+  objects were painted and located by the vision model (\texttt{found = true}).
+  Boxes that were off were fixed by hand in the box editor before play.
+
+  \vspace{0.3em}
+  \textbf{Viewer test} ($n = $ \tbd{N} viewers, \tbd{N}$\times$3 blind answers):
+
+  \vspace{0.3em}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \toprule
+    Measure & Result \\
+    \midrule
+    Practice: median time to find  & \tbd{--\,s} \\
+    Practice: viewers who used the hint  & \tbd{--\,\%} \\
+    Blind: hidden object found  & \tbd{--\,\%} \\
+    Blind: feeling named correctly  & \tbd{--\,\%} \\
+    Blind: object \emph{and} feeling both right  & \tbd{--\,\%} \\
+    Blind: median time per painting  & \tbd{--\,s} \\
+    Resonance (1--5): ``it felt like that feeling''  & \tbd{--} \\
+    \bottomrule
+  \end{tabularx}
+}
+
+\block{8. A blind level}{%
+  \includegraphics[width=\linewidth]{level-2-annotated.jpg}\\[-0.2em]
+  {\small Tone: \textbf{fear} on the eve of a raid. Hidden: \feel{courage}{courage}
+  (sword, shield, carved lion). The pennant carries \emph{pride}: a viewer who
+  picks it found something real, but not the intended feeling.}
+}
+
+\block{9. Reflection \& next steps}{%
+  \begin{itemize}
+    \item The model keeps the Bruegel look well, but small objects can blur or
+      merge with clutter: \textbf{human checking stays essential}.
+    \item Some objects carry more than one feeling (a flute: joy or calm?).
+      Viewers' words show how open symbols really are.
+    \item \textbf{Next:} live generation from each viewer's own answers, more
+      blind scenes, and a larger viewer study.
+  \end{itemize}
+}
+
+\end{columns}
+
+\end{document}

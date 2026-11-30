@@ -1,4 +1,5 @@
 import { feelingInfo } from "../lib/game.js";
+import { buildResults, downloadResults } from "../lib/results.js";
 import { SCENES, answerObjects, boxStyle, demoScene, isAnswer, objectById } from "../lib/scenes.js";
 import { fmt } from "../lib/util.js";
 import { FeelingName, TopBar } from "./Ornaments.jsx";
@@ -8,7 +9,7 @@ import { Pin } from "./SceneView.jsx";
 const Verdict = ({ ok }) => <span className={ok ? "ok" : "no"}>{ok ? "Match" : "Different"}</span>;
 
 /** Intended (baseline) answer vs the player's answer for every blind level. */
-export default function ResultsScreen({ feeling, demo, answers, onRestart }) {
+export default function ResultsScreen({ feeling, demo, answers, survey, onRestart }) {
   const rows = answers.map((a) => {
     const scene = SCENES[a.sceneId];
     const selected = objectById(scene, a.selectedObjectId);
@@ -22,13 +23,6 @@ export default function ResultsScreen({ feeling, demo, answers, onRestart }) {
   const objects = rows.filter((r) => r.objectOk).length;
   const feelings = rows.filter((r) => r.feelingOk).length;
   const practice = demoScene(feeling.id);
-
-  const download = () => {
-    const data = { finishedAt: new Date().toISOString(), demo: { feeling: feeling.id, ...demo }, answers };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    Object.assign(document.createElement("a"), { href: url, download: "peek-a-mood-results.json" }).click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <section className="screen">
@@ -108,7 +102,11 @@ export default function ResultsScreen({ feeling, demo, answers, onRestart }) {
 
       <div className="row end">
         <button type="button" onClick={onRestart}>Play again</button>
-        <button className="ghost" type="button" onClick={download}>Download results (JSON)</button>
+        {survey && (
+          <button className="ghost" type="button" onClick={() => downloadResults(buildResults({ feeling, demo, answers, survey }))}>
+            Download results (JSON)
+          </button>
+        )}
       </div>
     </section>
   );
